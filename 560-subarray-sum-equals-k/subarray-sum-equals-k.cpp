@@ -16,18 +16,16 @@ public:
         int n = nums.size();
         int ans=0;
         vector<int>prefix_sum(n,0);
-        prefix_sum[0]=nums[0];
-        for(int i=1;i<n;i++){
-            prefix_sum[i]=prefix_sum[i-1]+nums[i];
-        }
+        int sum=0;
         unordered_map<int,int>mp; // {prefix_sum,freq};
         for(int i=0;i<n;i++){
-            if(prefix_sum[i]==k) ans++;
-            int val = prefix_sum[i]-k;
+            sum+=nums[i];
+            if(sum==k) ans++;
+            int val = sum-k;
             if(mp.find(val)!=mp.end()){
                 ans+=mp[val];
             }
-            mp[prefix_sum[i]]++;
+            mp[sum]++;
         }
         return ans;
     }
