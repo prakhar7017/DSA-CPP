@@ -1,57 +1,45 @@
 class Solution {
 public:
-    vector<int> bruteForce(vector<int>& nums){
-        int n =nums.size();
-        vector<int>ans(n);
-        for(int i=0;i<n;i++){
-            int prod=1;
-            for(int j=0;j<n;j++){
-                if(i==j) continue;
-                prod*=nums[j];
+    vector<int> bruteForce(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> ans(n, 1);
+        for (int i = 0; i < n; i++) {
+            int prd = 1;
+            for (int j = 0; j < n; j++) {
+                if (j != i)
+                    prd *= nums[j];
             }
-            ans[i]=prod;
+            ans[i] = prd;
         }
         return ans;
     }
-    vector<int> twoPassApproach(vector<int>& nums){
-        int n =nums.size();
-        vector<int>prefix(n);
-        vector<int>suffix(n);
+    vector<int> solveBetter(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> result(n, 1);
+        int count_zero=0;
+        long long product_without_zero =1;
+        for(int num:nums){
+            if(num == 0) count_zero++;
+            else product_without_zero*=num;
+        }
         for(int i=0;i<n;i++){
-            int prod=1;
-            if(i==0) prefix[i]=prod;
-            else{
-                prefix[i]=prefix[i-1]*nums[i-1];
+            if(nums[i]!=0){
+                if(count_zero>0){
+                    result[i]=0;
+                }else{
+                    result[i] = product_without_zero/nums[i];
+                }
+            }else{
+                if(count_zero>1){
+                    result[i]=0;
+                }else{
+                    result[i]=product_without_zero;
+                }
             }
         }
-        for(int i=n-1;i>=0;i--){
-            int prod=1;
-            if(i==n-1) suffix[i]=prod;
-            else{
-                suffix[i]=suffix[i+1]*nums[i+1];
-            }
-        }
-        vector<int>ans(n);
-        for(int i=0;i<n;i++){
-            ans[i]=prefix[i]*suffix[i];
-        }
-        return ans;
-    }
-    vector<int> optimised(vector<int>& nums){
-        int n =nums.size();
-        vector<int>prefix(n);
-        prefix[0]=1;
-        for(int i=1;i<n;i++){
-            prefix[i]=prefix[i-1]*nums[i-1];
-        }
-        int right=1;
-        for(int i=n-1;i>=0;i--){
-            prefix[i]*=right;
-            right*=nums[i];
-        }
-        return prefix;
+        return result;
     }
     vector<int> productExceptSelf(vector<int>& nums) {
-        return optimised(nums);
+        return solveBetter(nums);
     }
 };
