@@ -15,7 +15,7 @@ public:
     }
     vector<int> solveBetter(vector<int>& nums) {
         int n = nums.size();
-        vector<int> result(n, 1);
+        vector<int> result(n, 0);
         int count_zero = 0;
         long long product_without_zero = 1;
         for (int num : nums) {
@@ -56,6 +56,6 @@ public:
         return left_product;
     }
     vector<int> productExceptSelf(vector<int>& nums) {
-        return solveOptimised(nums);
+        return solveBetter(nums);
     }
 };
