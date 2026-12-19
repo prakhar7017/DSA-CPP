@@ -1,29 +1,32 @@
 class MedianFinder {
 public:
-    priority_queue<int> maxi;
-    priority_queue<int, vector<int>, greater<int>> mini;
-    MedianFinder() {}
-
+    priority_queue<int>left_max; //max
+    priority_queue<int,vector<int>,greater<int>>right_min;
+    MedianFinder() {
+        
+    }
+    
     void addNum(int num) {
-        if (maxi.empty() || num < maxi.top())
-            maxi.push(num);
-        else
-            mini.push(num);
+        if(left_max.empty() || num<left_max.top()){
+            left_max.push(num);
+        }else{
+            right_min.push(num);
+        }
 
-        if (maxi.size() > mini.size() + 1) {
-            mini.push(maxi.top());
-            maxi.pop();
-        } else if (maxi.size() < mini.size()) {
-            maxi.push(mini.top());
-            mini.pop();
+        if(abs((int)left_max.size()-(int)right_min.size()) > 1){
+            right_min.push(left_max.top());
+            left_max.pop();
+        }else if (left_max.size()<right_min.size()){
+            left_max.push(right_min.top());
+            right_min.pop();
         }
     }
-
+    
     double findMedian() {
-        if (maxi.size() == mini.size()) {
-            return ((double)maxi.top() + mini.top()) / 2.0;
+        if (left_max.size() == right_min.size()) {
+            return double(left_max.top() + right_min.top())/2;
         }
-        return maxi.top();
+        return left_max.top();
     }
 };
 
