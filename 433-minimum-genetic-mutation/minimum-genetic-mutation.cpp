@@ -11,13 +11,13 @@ public:
             while (size--) {
                 string curr = q.front();
                 q.pop();
+                if (curr == dest)
+                    return mutations-1;
                 for (int i = 0; i < curr.length(); i++) {
                     char ori = curr[i];
                     for (char& ch : chars) {
                         curr[i] = ch;
                         if (st.count(curr)) {
-                            if (curr == dest)
-                                return mutations;
                             q.push(curr);
                             st.erase(curr);
                         }
