@@ -11,20 +11,26 @@
  */
 class Solution {
 public:
-    int maxSum;
+    int maxSum =0;
     int solve(TreeNode* root){
         if(!root) return 0;
-        int leftAns = solve(root->left);
-        int rightAns = solve(root->right);
 
-        int necche_he_ans = leftAns+rightAns + root->val;
-        int koi_ek_acha = max(leftAns,rightAns)+root->val;
+        int left = solve(root->left);
+        int right = solve(root->right);
+
+        int down_ans = left + right + root->val;
+
+        int either_left_right = max(left,right)+root->val;
+
         int only_root = root->val;
-        maxSum = max({maxSum,necche_he_ans,koi_ek_acha,only_root});
-        return max(only_root,koi_ek_acha);
+
+        maxSum = max({maxSum,down_ans,either_left_right,only_root});
+
+        return max(either_left_right,only_root);
     }
     int maxPathSum(TreeNode* root) {
         maxSum = INT_MIN;
+
         solve(root);
         return maxSum;
     }
