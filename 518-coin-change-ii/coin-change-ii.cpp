@@ -9,9 +9,26 @@ public:
         int exclude = solveUsingRec(i+1,amount,coins,dp);
         return dp[i][amount]=include+exclude;
     }
+    int solveUsingTab(int amt, vector<int>& coins){
+        int n = coins.size();
+        vector<vector<int>>dp(n+1,vector<int>(amt+1,0));
+        for(int i=0;i<=n;i++){
+            dp[i][0]=1;
+        }
+        for(int i = n-1;i>=0;i--){
+            for(int amount = 0;amount<=amt;amount++){
+                long long include = 0;
+                if(coins[i]<=amount) include = dp[i][amount-coins[i]];
+                long long exclude = dp[i+1][amount];
+                dp[i][amount] = include+exclude;
+            }
+        }
+        return dp[0][amt];
+    }
     int change(int amount, vector<int>& coins) {
         int n = coins.size();
         vector<vector<int>>dp(n+1,vector<int>(amount+1,-1));
-        return solveUsingRec(0,amount,coins,dp);
+        // return solveUsingRec(0,amount,coins,dp);
+        return solveUsingTab(amount,coins);
     }
 };
