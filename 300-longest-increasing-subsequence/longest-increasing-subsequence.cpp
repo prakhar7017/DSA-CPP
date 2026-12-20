@@ -42,10 +42,23 @@ public:
         }
         return next[0];
     }
+    int solveBottomUp1(vector<int>& nums){
+        vector<int>dp(n,1); // lis ending at index i. each element has len 1;
+        int maxLis = 1;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<i;j++){
+                if(nums[j]<nums[i]){
+                    dp[i] = max(dp[i],dp[j]+1);
+                    maxLis = max(maxLis,dp[i]);
+                }
+            }
+        }
+        return maxLis;
+    }
     int lengthOfLIS(vector<int>& nums) {
         n = nums.size();
         vector<vector<int>> dp(n + 1, vector<int>(n + 1, -1));
-        return solveUsingSpaceOptmised(nums);
+        return solveBottomUp1(nums);
         // return solveUsingRec(0, -1, nums, dp);
     }
 };
