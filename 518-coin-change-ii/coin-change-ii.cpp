@@ -25,10 +25,28 @@ public:
         }
         return dp[0][amt];
     }
+    int solveUsingSpace(int amt, vector<int>& coins){
+        int n = coins.size();
+        // vector<vector<int>>dp(n+1,vector<int>(amt+1,0));
+        vector<int>curr(amt+1,0);
+        vector<int>next(amt+1,0);
+        curr[0]=1;
+        next[0]=1;
+        for(int i = n-1;i>=0;i--){
+            for(int amount = 0;amount<=amt;amount++){
+                long long include = 0;
+                if(coins[i]<=amount) include = curr[amount-coins[i]];
+                long long exclude = next[amount];
+                curr[amount] = include+exclude;
+            }
+            next = curr;
+        }
+        return next[amt];
+    }
     int change(int amount, vector<int>& coins) {
         int n = coins.size();
         vector<vector<int>>dp(n+1,vector<int>(amount+1,-1));
         // return solveUsingRec(0,amount,coins,dp);
-        return solveUsingTab(amount,coins);
+        return solveUsingSpace(amount,coins);
     }
 };
