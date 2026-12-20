@@ -22,6 +22,7 @@ public:
     int rob(vector<int>& nums) {
         int n = nums.size();
         vector<int> dp(n + 1, -1);
-        return solveUsingRec(nums, 0, dp);
+        // return solveUsingRec(nums, 0, dp);
+        return solveBottomUp(nums);
     }
 };
