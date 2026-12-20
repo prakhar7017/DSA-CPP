@@ -19,10 +19,23 @@ public:
         }
         return dp[0];
     }
+    int solveOptimised(vector<int>& nums) {
+        int n = nums.size();
+        int next1=0;
+        int next2=0;
+        for (int idx = n - 1; idx >= 0; idx--) {
+            int include = nums[idx] + next2;
+            int exclude = 0 + next1;
+            int curr = max(include, exclude);
+            next2=next1;
+            next1=curr;
+        }
+        return next1;
+    }
     int rob(vector<int>& nums) {
         int n = nums.size();
         vector<int> dp(n + 1, -1);
         // return solveUsingRec(nums, 0, dp);
-        return solveBottomUp(nums);
+        return solveOptimised(nums);
     }
 };
