@@ -1,29 +1,27 @@
 class Solution {
 public:
-    bool canEatAll(vector<int>& piles,int perHr,int h){
-        int actualHrs = 0;
-        for(int &bananas:piles){
-            actualHrs+=bananas/perHr;
-
-            if(bananas%perHr!=0){
+    bool canEat(vector<int>& piles,int mid, int h){
+        int actualHrs =0 ;
+        for(int &x:piles){
+            actualHrs+=x/mid;
+            if(x%mid!=0){
                 actualHrs++;
             }
-
-            if (actualHrs > h) return false;
         }
-        return true;
+        return actualHrs<=h;
     }
     int minEatingSpeed(vector<int>& piles, int h) {
+        int n = piles.size();
         int l=1;
         int r = *max_element(begin(piles),end(piles));
 
         while(l<r){
-            int perHr = l + (r-l)/2;
+            int mid = l+(r-l)/2;
 
-            if(canEatAll(piles,perHr,h)){
-                r = perHr;
-            }else {
-                l = perHr+1;
+            if(canEat(piles,mid,h)){
+                r = mid;
+            }else{
+                l = mid+1;
             }
         }
         return r;
