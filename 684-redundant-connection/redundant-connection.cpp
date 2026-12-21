@@ -1,41 +1,28 @@
 class Solution {
 public:
-    vector<int>parent;
-    vector<int>rank;
+    bool dfs(int u,int v,vector<bool>&vis,unordered_map<int,vector<int>>&adj){
+        vis[u]=true;
+        if(u==v) return true;
 
-    int findParent(int u){
-        if(u == parent[u]) return u;
-        return parent[u] = findParent(parent[u]);
-    }
-    void Union(int u,int v){
-        u = findParent(u);
-        v = findParent(v);
-
-        if(u == v) return;
-
-        if(rank[u]<rank[v]) parent[u]=v;
-        else if(rank[u]>rank[v]) parent[v]=u;
-        else {
-            parent[v]=u;
-            rank[u]++;
+        for(int &t:adj[u]){
+            if(!vis[t]){
+                if(dfs(t,v,vis,adj)) return true;
+            }
         }
+        return false;
     }
     vector<int> findRedundantConnection(vector<vector<int>>& edges) {
-        int n = edges.size();
-        parent.resize(n+1);
-        rank.resize(n+1,1);
-        for(int i=0;i<=n;i++){
-            parent[i]=i;
-        }
-
-        for(vector<int>&edge:edges){
-            int u = edge[0];
-            int v = edge[1];
-
-            if(u<v){
-                if(findParent(u) == findParent(v)) return edge;
-                Union(u,v);
+        int n =edges.size();
+        unordered_map<int,vector<int>>adj;
+        for(int i=0;i<n;i++){
+            int u = edges[i][0];
+            int v = edges[i][1];
+            vector<bool>vis(n,false);
+            if(adj.find(u)!=adj.end() && adj.find(v)!=adj.end() && dfs(u,v,vis,adj)){
+                return {u,v};
             }
+            adj[u].push_back(v);
+            adj[v].push_back(u);
         }
         return {};
     }
