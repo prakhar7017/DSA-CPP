@@ -2,20 +2,37 @@ class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
         int n = intervals.size();
-        sort(begin(intervals),end(intervals));
+        vector<int> vis(n, false);
         vector<vector<int>> ans;
-        ans.push_back(intervals[0]);
-        for(int i=1;i<n;i++){
-            int currStart = intervals[i][0];
-            int currEnd   = intervals[i][1];
+        for (int i = 0; i < n; i++) {
+            if (vis[i])
+                continue;
 
-            if(currStart <= ans.back()[1]){
-                ans.back()[1] = max(currEnd,ans.back()[1]);
-            }else{
-                ans.push_back(intervals[i]);
+            int currStart = intervals[i][0];
+            int currEnd = intervals[i][1];
+
+            vis[i] = true;
+            bool merged = true;
+            while (merged) {
+                merged = false;
+                for (int j = i + 1; j < n; j++) {
+                    if (vis[j])
+                        continue;
+
+                    int nextStart = intervals[j][0];
+                    int nextEnd   = intervals[j][1];
+
+                    if(nextStart<=currEnd && nextEnd>=currStart){
+                        currStart = min(currStart,nextStart);
+                        currEnd   = max(currEnd,nextEnd);
+
+                        vis[j]=true;
+                        merged=true;
+                    }
+                }
             }
+            ans.push_back({currStart,currEnd});
         }
         return ans;
-        
     }
 };
