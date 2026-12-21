@@ -1,51 +1,39 @@
 class Solution {
 public:
-    vector<int>parent;
-    vector<int>rank;
-    int find(int u){
-        if(parent[u]==u) return u;
-        return parent[u]=find(parent[u]);
-    }
+    bool bfs(int u,int v,vector<bool>&vis,unordered_map<int,vector<int>>&adj){
+        queue<int>q;
+        q.push(u);
+        vis[u]=true;
+        while(!q.empty()){
+            int curr = q.front();
+            q.pop();
 
-    void Union(int x,int y){
-        x= find(x);
-        y= find(y);
+            if (curr ==v) return true;
 
-        if(x==y) return ;
-
-        if(rank[x]<rank[y]){
-            parent[x]=y;
-        }else if(rank[x]>rank[y]){
-            parent[y]=x;
-        }else {
-            parent[y]=x;
-            rank[x]++;
+            for(int &t:adj[curr]){
+                if(!vis[t]){
+                    q.push(t);
+                    vis[t]=true;
+                }
+            }
         }
+        return false;
     }
     int makeConnected(int n, vector<vector<int>>& connections) {
-        int conn = connections.size();
-        if(conn<n-1) return -1;
-        int components=n;
+        int edges =  connections.size();
+        if(edges<n-1) return -1;
 
-        parent.resize(n);
-        rank.resize(n);
-
-        for(int i=0;i<n;i++){
-            parent[i]=i;
-            rank[i]=0;
+        int components = n;
+        unordered_map<int,vector<int>>adj;
+        for(vector<int>& conn:connections){
+            int u = conn[0];
+            int v = conn[1];
+            vector<bool>vis(n,false);
+            if(adj.find(u)!=adj.end() && adj.find(v)!=adj.end(v) && bfs(u,v,vis,adj)) continue;
+            adj[u].push_back(v);
+            adj[v].push_back(u);
+            components--;
         }
-
-        for(vector<int>&edge:connections){
-            int u = edge[0];
-            int v = edge[1];
-
-            if(find(u)==find(v)) continue;
-            else {
-                Union(u,v);
-                components--;
-            };
-        }
-
         return components-1;
     }
 };
