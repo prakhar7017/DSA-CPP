@@ -1,46 +1,41 @@
 class Solution {
 public:
-    bool dfs(int u,int v,vector<bool>&vis,unordered_map<int,vector<int>>&adj){
-        vis[u]=true;
-        if(u==v) return true;
-
-        for(int &t:adj[u]){
-            if(!vis[t]){
-                if(dfs(t,v,vis,adj)) return true;
-            }
-        }
-        return false;
+    vector<int>parent;
+    vector<int>rank;
+    int findParent(int u){
+        if(u == parent[u]) return u;
+        return parent[u]=findParent(parent[u]);
     }
-    bool bfs(int u,int v,vector<bool>&vis,unordered_map<int,vector<int>>&adj){
-        queue<int>q;
-        q.push(u);
-        vis[u]=true;
 
-        while(!q.empty()){
-            int curr = q.front();
-            q.pop();
-            if(curr==v) return true;
-            for(int &t:adj[curr]){
-                if(!vis[t]){
-                    q.push(t);
-                    vis[t]=true;
-                }
-            }
+    void Union(int u,int v){
+        u = findParent(u);
+        v = findParent(v);
+
+        if(u ==v) return;
+
+        if(rank[u]>rank[v]) parent[v]=u;
+        else if(rank[u]<rank[v]) parent[u]=v;
+        else{
+            parent[v]=u;
+            rank[u]++;
         }
-        return false;
     }
     vector<int> findRedundantConnection(vector<vector<int>>& edges) {
-        int n =edges.size();
-        unordered_map<int,vector<int>>adj;
-        for(int i=0;i<n;i++){
-            int u = edges[i][0];
-            int v = edges[i][1];
-            vector<bool>vis(n,false);
-            if(adj.find(u)!=adj.end() && adj.find(v)!=adj.end() && bfs(u,v,vis,adj)){
-                return {u,v};
+        int n = edges.size();
+        parent.resize(n+1);
+        rank.resize(n+1,1);
+        for(int i=0;i<=n;i++){
+            parent[i]=i;
+        }
+
+        for(vector<int>&edge:edges){
+            int u = edge[0];
+            int v = edge[1];
+
+            if(u<v){
+                if(findParent(u)==findParent(v)) return {u,v};
+                Union(u,v);
             }
-            adj[u].push_back(v);
-            adj[v].push_back(u);
         }
         return {};
     }
